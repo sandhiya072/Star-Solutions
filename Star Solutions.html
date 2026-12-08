@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Star Solutions – Creative Web Design Agency</title>
+<meta name="claude:search" content="Marketing website for Star Solutions, a creative web design agency. Features an interactive constellation hero, selected work, services, a four-step process, and a phone contact section. Looks like a premium design studio portfolio in indigo, lilac and star yellow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F4F2FF;--ink:#16113F;--star:#FFC62E;--orchid:#7B5CFF;--mist:#DAD4FF;--coral:#FF6B5A;--mint:#7EE0B5;
+--d:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;--b:'DM Sans','Helvetica Neue',Arial,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--b)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orchid);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+h1,h2,h3{font-family:var(--d);margin:0;line-height:.98;letter-spacing:-.03em}
+nav{position:absolute;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:5;color:#fff}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:22px}
+.logo{font:800 22px var(--d);text-decoration:none;display:flex;gap:10px;align-items:center;letter-spacing:-.02em}
+.logo svg{width:26px;height:26px}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;align-items:center}
+nav a{text-decoration:none;font-weight:500;font-size:15px}
+.btn{display:inline-block;background:var(--star);color:var(--ink);font:700 16px var(--d);padding:15px 26px;border-radius:999px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:0 10px 0 -2px rgba(22,17,63,.25)}
+nav .btn{padding:10px 20px;font-size:15px}
+/* hero */
+.hero{background:var(--ink);color:#fff;min-height:100svh;position:relative;overflow:hidden;display:flex;align-items:flex-end}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;z-index:2;padding-bottom:clamp(40px,8vh,90px);pointer-events:none}
+.hero h1{font-size:clamp(52px,11.5vw,176px);font-weight:800;font-stretch:75%;max-width:11ch}
+.hero h1 em{font-style:normal;color:var(--star)}
+.hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-top:36px;flex-wrap:wrap}
+.hero p{max-width:34ch;margin:0;font-size:19px;color:var(--mist)}
+.hero .btn{pointer-events:auto}
+.hint{position:absolute;right:clamp(20px,4vw,48px);top:50%;z-index:2;color:var(--mist);font-size:14px;writing-mode:vertical-rl;opacity:.7}
+@media(hover:none){.hint{display:none}}
+/* marquee */
+.band{background:var(--star);color:var(--ink);overflow:hidden;white-space:nowrap;padding:18px 0;font:800 clamp(24px,3.4vw,44px) var(--d);letter-spacing:-.02em}
+.band div{display:inline-block;animation:slide 32s linear infinite}
+.band span{margin:0 22px}
+@keyframes slide{to{transform:translateX(-50%)}}
+section{padding:clamp(72px,11vw,150px) 0}
+.intro{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(28px,6vw,100px);align-items:start}
+.intro h2{font-size:clamp(34px,5vw,68px)}
+.intro p{font-size:clamp(19px,2vw,25px);line-height:1.45;margin:0 0 20px}
+/* work */
+.work h2,.svc h2,.proc h2{font-size:clamp(40px,7vw,104px);margin-bottom:clamp(32px,5vw,64px)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,2vw,28px)}
+.case{border-radius:28px;padding:clamp(22px,3vw,40px);min-height:420px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.case:hover{transform:scale(.985)}
+.c1{grid-column:span 7;background:var(--orchid);color:#fff}
+.c2{grid-column:span 5;background:var(--mist)}
+.c3{grid-column:span 5;background:var(--coral);color:var(--ink)}
+.c4{grid-column:span 7;background:var(--mint)}
+.case h3{font-size:clamp(28px,3.4vw,46px);max-width:14ch;position:relative;z-index:2}
+.case small{font-size:15px;position:relative;z-index:2;opacity:.85}
+.shape{position:absolute;right:-6%;bottom:-8%;width:55%;aspect-ratio:1;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.case:hover .shape{transform:rotate(14deg) scale(1.06)}
+.s1{background:var(--star);border-radius:50% 50% 50% 0;}
+.s2{background:var(--ink);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);}
+.s3{background:var(--ink);border-radius:50%;box-shadow:inset 0 0 0 28px var(--coral),inset 0 0 0 56px var(--ink)}
+.s4{background:repeating-linear-gradient(90deg,var(--ink) 0 14px,transparent 14px 28px);border-radius:24px}
+/* services */
+.svc{background:#fff}
+.row{display:grid;grid-template-columns:1fr 1.2fr;gap:24px 48px;padding:30px 0;border-top:2px solid var(--ink);cursor:pointer;width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;font:inherit;color:inherit}
+.svc li{list-style:none}.svc ul{margin:0;padding:0;border-bottom:2px solid var(--ink)}
+.row h3{font-size:clamp(30px,4.6vw,64px);transition:color .2s,transform .3s}
+.row:hover h3{color:var(--orchid);transform:translateX(10px)}
+.row p{margin:0;max-height:0;overflow:hidden;opacity:0;transition:max-height .4s,opacity .4s;align-self:center;font-size:18px}
+.row[aria-expanded=true] p,.row:focus-visible p{max-height:220px;opacity:1}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,28px);position:relative}
+.step{padding-top:56px;position:relative}
+.step::before{content:"";position:absolute;top:18px;left:0;right:-28px;height:2px;background:var(--ink)}
+.step:last-child::before{right:0}
+.step::after{content:"";position:absolute;top:6px;left:0;width:26px;height:26px;background:var(--star);border:2px solid var(--ink);clip-path:none;border-radius:50%}
+.step h3{font-size:30px;margin-bottom:10px}
+.step p{margin:0 0 10px}.step b{font:700 15px var(--d);color:var(--orchid)}
+/* quote */
+.quote{background:var(--orchid);color:#fff}
+.quote blockquote{margin:0;font:700 clamp(28px,4.6vw,68px)/1.08 var(--d);letter-spacing:-.025em;max-width:22ch}
+.quote cite{display:block;margin-top:32px;font:500 17px var(--b);font-style:normal;color:var(--mist)}
+/* contact */
+.contact{background:var(--ink);color:#fff;text-align:center;position:relative;overflow:hidden}
+.contact h2{font-size:clamp(46px,10vw,150px);font-weight:800;margin-bottom:28px}
+.contact p{color:var(--mist);max-width:40ch;margin:0 auto 40px;font-size:20px}
+.phone{display:inline-block;font:800 clamp(34px,7vw,96px) var(--d);color:var(--star);text-decoration:none;letter-spacing:-.03em;border-bottom:4px solid var(--star);line-height:1.1}
+.phone:hover{color:#fff;border-color:#fff}
+footer{background:var(--ink);color:var(--mist);padding:0 0 40px;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.2);padding-top:26px}
+@media(max-width:860px){nav ul li:not(:last-child){display:none}.intro,.row{grid-template-columns:1fr}.case{grid-column:1/-1!important;min-height:340px}.steps{grid-template-columns:1fr 1fr;row-gap:40px}.row p{max-height:none;opacity:1}.hint{display:none}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}.step::before{right:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+<canvas id="sky" aria-hidden="true"></canvas>
+<nav><div class="wrap">
+<a class="logo" href="#top"><svg viewBox="0 0 24 24"><path fill="#FFC62E" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>Star Solutions</a>
+<ul><li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#process">Process</a></li><li><a class="btn" href="#contact">Start a project</a></li></ul>
+</div></nav>
+<div class="hint">Move your cursor to connect the stars</div>
+<div class="wrap">
+<h1>Websites people <em>remember.</em></h1>
+<div class="hero-foot">
+<p>Star Solutions is a creative web design agency. We design and build sites that look unlike anyone else’s and turn visitors into customers.</p>
+<a class="btn" href="#contact">Book a free call</a>
+</div></div>
+</header>
+
+<div class="band" aria-hidden="true"><div>
+<span>Brand websites</span>★<span>E-commerce</span>★<span>UI/UX design</span>★<span>Landing pages</span>★<span>Motion</span>★<span>Brand websites</span>★<span>E-commerce</span>★<span>UI/UX design</span>★<span>Landing pages</span>★<span>Motion</span>★
+<span>Brand websites</span>★<span>E-commerce</span>★<span>UI/UX design</span>★<span>Landing pages</span>★<span>Motion</span>★<span>Brand websites</span>★<span>E-commerce</span>★<span>UI/UX design</span>★<span>Landing pages</span>★<span>Motion</span>★
+</div></div>
+
+<section><div class="wrap intro">
+<h2>A small team with a big eye for detail.</h2>
+<div><p>Most websites look like every other website. Ours don’t. We start with what makes your business different, then design every page, interaction and word around it.</p>
+<p>You work directly with the designers and developers building your site. No account managers, no hand-offs, no surprises.</p></div>
+</div></section>
+
+<section class="work" id="work"><div class="wrap">
+<h2>Selected work</h2>
+<div class="grid">
+<a class="case c1" href="#contact"><small>Hospitality · Website + booking</small><h3>Maison Ora, a boutique hotel that books itself</h3><div class="shape s1"></div></a>
+<a class="case c2" href="#contact"><small>Fintech · Product design</small><h3>Northly, savings made simple</h3><div class="shape s2"></div></a>
+<a class="case c3" href="#contact"><small>Fashion · E-commerce</small><h3>Kora Studio, a store as bold as its clothes</h3><div class="shape s3"></div></a>
+<a class="case c4" href="#contact"><small>Music · Brand + web</small><h3>Loop Festival, tickets sold out in 3 days</h3><div class="shape s4"></div></a>
+</div></div></section>
+
+<section class="svc" id="services"><div class="wrap">
+<h2>What we do</h2>
+<ul>
+<li><button class="row" aria-expanded="false"><h3>Web design</h3><p>Custom designs for every screen size, built around your brand and your customers. No templates, ever.</p></button></li>
+<li><button class="row" aria-expanded="false"><h3>Development</h3><p>Fast, accessible sites on the tools that suit you, from simple CMS builds to custom web apps.</p></button></li>
+<li><button class="row" aria-expanded="false"><h3>Brand identity</h3><p>Logos, colours, type and tone of voice, so your website and everything else feel like one company.</p></button></li>
+<li><button class="row" aria-expanded="false"><h3>E-commerce</h3><p>Online stores that make browsing a pleasure and checkout effortless.</p></button></li>
+<li><button class="row" aria-expanded="false"><h3>Motion &amp; interaction</h3><p>Animation and micro-interactions that guide people, not just decorate the page.</p></button></li>
+</ul></div></section>
+
+<section class="proc" id="process"><div class="wrap">
+<h2>How we work</h2>
+<div class="steps">
+<div class="step"><h3>Discover</h3><p>We learn your business, your customers and your competitors.</p><b>Week 1</b></div>
+<div class="step"><h3>Design</h3><p>Wireframes, then full designs you can click through and react to.</p><b>Weeks 2–3</b></div>
+<div class="step"><h3>Build</h3><p>We code it, test it on real devices and refine every detail.</p><b>Weeks 4–6</b></div>
+<div class="step"><h3>Launch</h3><p>We go live, train your team and stay on hand after launch.</p><b>Week 7</b></div>
+</div></div></section>
+
+<section class="quote"><div class="wrap">
+<blockquote>“Star Solutions took us from a forgettable site to one our customers mention by name.”</blockquote>
+<cite>Aarav Mehta, founder of a Star Solutions client</cite>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+<h2>Let’s make something bright.</h2>
+<p>Tell us about your project. Call us and we’ll reply with ideas, not a sales pitch.</p>
+<a class="phone" href="tel:9876523456">98765 23456</a>
+</div></section>
+<footer><div class="wrap"><span>© 2026 Star Solutions. All rights reserved.</span><span>Creative web design agency</span></div></footer>
+
+<script>
+(function(){
+var c=document.getElementById('sky'),x=c.getContext('2d'),S=[],m={x:-999,y:-999},W,H,dpr=Math.min(devicePixelRatio||1,2);
+function size(){W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+var n=Math.round(W*H/9000);S=[];for(var i=0;i<n;i++)S.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.8+.6})}
+size();addEventListener('resize',size);
+var hero=c.parentNode;
+hero.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top});
+hero.addEventListener('pointerleave',function(){m.x=m.y=-999});
+var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function draw(){x.clearRect(0,0,W,H);
+for(var i=0;i<S.length;i++){var s=S[i];if(!still){s.x+=s.vx;s.y+=s.vy;if(s.x<0||s.x>W)s.vx*=-1;if(s.y<0||s.y>H)s.vy*=-1}
+var dx=s.x-m.x,dy=s.y-m.y,d=Math.sqrt(dx*dx+dy*dy);
+if(d<170){x.strokeStyle='rgba(255,198,46,'+(1-d/170)*.9+')';x.lineWidth=1;x.beginPath();x.moveTo(s.x,s.y);x.lineTo(m.x,m.y);x.stroke()}
+for(var j=i+1;j<S.length;j++){var t=S[j],a=s.x-t.x,b=s.y-t.y,q=a*a+b*b;
+if(q<7000&&d<260){x.strokeStyle='rgba(155,130,255,'+(1-q/7000)*.55+')';x.beginPath();x.moveTo(s.x,s.y);x.lineTo(t.x,t.y);x.stroke()}}
+x.fillStyle=d<170?'#FFC62E':'rgba(255,255,255,.75)';x.beginPath();x.arc(s.x,s.y,d<170?s.r+1.2:s.r,0,7);x.fill()}
+requestAnimationFrame(draw)}
+draw();
+document.querySelectorAll('.row').forEach(function(b){b.addEventListener('click',function(){
+var o=b.getAttribute('aria-expanded')==='true';document.querySelectorAll('.row').forEach(function(r){r.setAttribute('aria-expanded','false')});b.setAttribute('aria-expanded',o?'false':'true')})});
+})();
+</script>
+</body>
+</html>
